@@ -1,0 +1,12 @@
+# build and test output
+tests/out/
+bin/
+obj/
+*.pdb
+*.suo
+*.user
+.vs/
+
+# Python caches from the parity tooling
+__pycache__/
+*.pyc

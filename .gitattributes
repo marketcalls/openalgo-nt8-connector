@@ -1,0 +1,17 @@
+# Normalise line endings in the repository; NinjaScript and PowerShell files
+# are checked out with CRLF, as NinjaTrader and Windows tools write them.
+* text=auto
+
+*.cs     text eol=crlf diff=csharp
+*.csproj text eol=crlf
+*.ps1    text eol=crlf
+*.md     text
+*.json   text
+*.py     text
+*.txt    text
+*.sh     text eol=lf
+
+*.zip    binary
+*.png    binary
+*.dll    binary
+*.exe    binary

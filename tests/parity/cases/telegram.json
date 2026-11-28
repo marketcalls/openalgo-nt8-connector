@@ -1,0 +1,26 @@
+{
+  "module": "telegram",
+  "source": "openalgo 2.4.1 telegram.py (TelegramAPI)",
+  "cases": [
+    {"id": "telegram-required-only", "method": "telegram", "kwargs": {"username": "john_trader", "message": "NIFTY crossed 24000! Consider taking profit on long positions."}},
+    {"id": "telegram-priority-high", "method": "telegram", "kwargs": {"username": "john_trader", "message": "URGENT: Stop loss hit on BANKNIFTY position!", "priority": 10}},
+    {"id": "telegram-priority-low", "method": "telegram", "kwargs": {"username": "trader_123", "message": "Market update", "priority": 1}},
+    {"id": "telegram-priority-zero", "method": "telegram", "kwargs": {"username": "trader_123", "message": "Out of range priority", "priority": 0}},
+    {"id": "telegram-priority-negative", "method": "telegram", "kwargs": {"username": "trader_123", "message": "Negative priority", "priority": -7}},
+    {"id": "telegram-wait-true", "method": "telegram", "kwargs": {"username": "algo_trader", "message": "BUY Signal", "wait_for_delivery": true}},
+    {"id": "telegram-wait-false", "method": "telegram", "kwargs": {"username": "algo_trader", "message": "BUY Signal", "wait_for_delivery": false}},
+    {"id": "telegram-all", "method": "telegram", "kwargs": {"wait_for_delivery": true, "priority": 9, "message": "BUY Signal: RSI oversold on NIFTY 24000 CE\nEntry: 145.50\nTarget: 165.00\nSL: 138.00", "username": "algo_trader"}},
+    {"id": "telegram-multiline-summary", "method": "telegram", "kwargs": {"username": "john_trader", "priority": 5, "message": "Daily Trading Summary\n---------------------\nWinning Trades: 8\nLosing Trades: 2\nNet P&L: +15,450\nWin Rate: 80%\n\nGreat day!"}},
+    {"id": "telegram-unicode", "method": "telegram", "kwargs": {"username": "trader_123", "priority": 8, "message": "\ud842\udfb7 Price Alert: RELIANCE reached target price \u20b92,850 \ud835\udc00 \u0930\u0923\u0928\u0940\u0924\u093f Strat\u00e9gie"}},
+    {"id": "telegram-escapes", "method": "telegram", "kwargs": {"username": "u\"q\\b", "message": "Tab\there, quote \" backslash \\ slash / control \u0001 end"}},
+    {"id": "telegram-markdown", "method": "telegram", "kwargs": {"username": "md_user", "message": "*bold* _italic_ `code` ```pre``` [link](https://example.com)"}},
+    {"id": "telegram-empty-strings", "method": "telegram", "kwargs": {"username": "", "message": ""}},
+    {"id": "telegram-null-strings", "method": "telegram", "kwargs": {"username": null, "message": null}},
+    {"id": "telegram-resp-queued", "method": "telegram", "kwargs": {"username": "john_trader", "message": "hi"}, "compare_result": true, "reply": {"status": 200, "json": {"status": "success", "message": "Notification queued for delivery"}}},
+    {"id": "telegram-resp-404", "method": "telegram", "kwargs": {"username": "nobody", "message": "hi"}, "compare_result": true, "reply": {"status": 404, "json": {"status": "error", "message": "User not found or not linked to Telegram"}}},
+    {"id": "telegram-resp-409", "method": "telegram", "kwargs": {"username": "john_trader", "message": "hi", "wait_for_delivery": true}, "compare_result": true, "reply": {"status": 409, "json": {"status": "error", "message": "Telegram bot is stopped. Start the bot to send notifications."}}},
+    {"id": "telegram-resp-429-text", "method": "telegram", "kwargs": {"username": "john_trader", "message": "hi"}, "compare_result": true, "reply": {"status": 429, "body": "Too Many Requests", "content_type": "text/plain"}},
+    {"id": "telegram-resp-200-error", "method": "telegram", "kwargs": {"username": "john_trader", "message": "hi"}, "compare_result": true, "reply": {"status": 200, "json": {"status": "error", "message": "Failed to send notification"}}},
+    {"id": "telegram-resp-connection-error", "method": "telegram", "kwargs": {"username": "john_trader", "message": "hi"}, "compare_result": true, "init": {"host": "http://127.0.0.1:1"}}
+  ]
+}
