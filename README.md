@@ -698,6 +698,12 @@ Contributor conventions (layout, signature rules, payload building, gates): [DES
 - OpenAlgo Python SDK: https://github.com/marketcalls/openalgo-python-library
 - OpenAlgo MQL5 SDK (MetaTrader 5 twin): https://github.com/marketcalls/openalgo-mt5-connector
 
+## Openflare Technologies Ecosystem
+
+This project is part of the **Openflare Technologies Ecosystem**, created by **Rajandran R** and developed and maintained by **Openflare Technologies**.
+
+Website: [openflare.in](https://openflare.in)
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
